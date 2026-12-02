@@ -151,13 +151,19 @@ git config --global init.defaultBranch main
 git config --global advice.detachedHead false
 touch /.dockerenv
 NONINTERACTIVE=1 /bin/bash -c "$(curl -fsSL https://raw.githubusercontent.com/Homebrew/install/HEAD/install.sh)"
-eval "$(/home/linuxbrew/.linuxbrew/bin/brew shellenv bash)"
 BREW='bat bottom broot dust fd ffmpeg fzf git-delta hugo lazygit procs resvg ripgrep sevenzip vgmstream yazi yq zoxide'
 if [ "$TEST" -eq 0 ]; then
   # shellcheck disable=2086
   if ! echo y | brew install $BREW; then
     echo y | brew install $BREW
   fi
+  ln -s /home/linuxbrew/.linuxbrew/bin/ffmpeg ~/.local/bin/ffmpeg
+  ln -s /home/linuxbrew/.linuxbrew/bin/ffplay ~/.local/bin/ffplay
+  ln -s /home/linuxbrew/.linuxbrew/bin/ffprobe ~/.local/bin/ffprobe
+  ln -s /home/linuxbrew/.linuxbrew/bin/qt-faststart ~/.local/bin/qt-faststart
+  ln -s /home/linuxbrew/.linuxbrew/bin/7z ~/.local/bin/7z
+  ln -s /home/linuxbrew/.linuxbrew/bin/7za ~/.local/bin/7za
+  ln -s /home/linuxbrew/.linuxbrew/bin/7zr ~/.local/bin/7zr
   git config --global core.pager delta
   git config --global interactive.diffFilter 'delta --color-only'
   git config --global delta.navigate true
