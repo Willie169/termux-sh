@@ -133,7 +133,7 @@ gh_release -w --wget_option '--tries=100 --retry-connrefused --waitretry=5' yt-d
 chmod +x yt-dlp
 mv yt-dlp ~/.local/bin/
 curl -LsSf https://astral.sh/uv/install.sh | sh
-for pkg in autopep8 gallery-dl gh2md img2pdf jupyterlab jupytext libretranslate meson notebook pylatexenc tldr xmljson yamllint; do
+for pkg in autopep8 gallery-dl gh2md img2pdf jupyterlab jupytext libretranslate meson notebook pyarmor pylatexenc tldr xmljson yamllint; do
   uv tool install "$pkg"
 done
 wget --tries=100 --retry-connrefused --waitretry=5 https://github.com/conda-forge/miniforge/releases/latest/download/Miniforge3-Linux-aarch64.sh
