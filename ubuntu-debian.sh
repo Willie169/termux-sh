@@ -118,10 +118,6 @@ export NVM_DIR="$HOME/.nvm"
 [ -s "$NVM_DIR/nvm.sh" ] && \. "$NVM_DIR/nvm.sh"                   # This loads nvm
 [ -s "$NVM_DIR/bash_completion" ] && \. "$NVM_DIR/bash_completion" # This loads nvm bash_completion
 nvm install --lts
-echo y | corepack enable npm
-echo y | npm --help || true
-echo y | corepack enable yarn
-echo y | yarn --help || true
 NPMGALLOW='deno http-server'
 # shellcheck disable=2086
 if [ "$TEST" -eq 0 ]; then
