@@ -99,7 +99,6 @@ The variables below refer to the variables set in the beginning of [`termux-setu
 2. **npm packages**: Installs npm packages set in `$NPMGALLOW` globally with allowing scripts configured and npm packages set in `$NPMGIGNORE` globally with scripts ignored.
 2. **uv packages**: Installs uv tools set in `$UV`.
 2. **LaTeX-ToolKit and physics-patch**: Clone my LaTeX template [`LaTeX-ToolKit`](https://github.com/Willie169/LaTeX-ToolKit) (in `~/texmf/tex/latex/LaTeX-ToolKit/template.tex` and can be updated with `update_latex`) and my LaTeX package [`physics-patch`](https://github.com/Willie169/physics-patch) (in `~/texmf/tex/latex/physics-patch`, checked out to `dev` branch, and can be updated with `update_latex`) if not `$LATEX=0`.
-2. **Apktool**: Installs Apktool in `/$PREFIX/local/bin` if not `$APKTOOL=0`.
 2. **EFF Large Wordlist for Passphrases**: Downloads EFF Large Wordlist for Passphrases in `~/.eff_large_wordlist.txt`.
 2. **Proot-distro Termux environment**: Installs an Termux proot-distro environment with alias `$TERMUX` if `$TERMUX` is set as a nonempty string.
 2. **Proot-distro Ubuntu environment**: Installs an Ubuntu ARM64 proot-distro environment with alias `$UBUNTU` if `$UBUNTU` is set as a nonempty string, and runs [`ubuntu-debian.sh`](ubuntu-debian.sh) in it if `$UBUNTU` is set as a nonempty string, machine is of AArch64 (aka ARM64) architecture, and `$UBUNTUINSTALL` is not `0`. See [Invoked VM Setup Scripts](#invoked-vm-setup-scripts) section for more information. 

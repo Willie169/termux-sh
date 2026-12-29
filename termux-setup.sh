@@ -15,7 +15,7 @@ set -euxo pipefail
 
 ## CONFIG START
 
-PKG='2048-c alsa-utils aria2 automake barcode bash bc binutils bison broot build-essential busybox bzip2 ca-certificates calcurse clang cmake command-not-found cowsay cronie curl dbus debootstrap dnsutils dpkg dust exiftool fastfetch fd fdupes ffmpeg file flex fortune fzf gdb gh ghostscript git git-sizer glab-cli glow gnupg golang gopls gperf grep gzip hugo hyperfine inkscape inxi iproute2 jadx jpegoptim jq lazygit lftp libavif libheif-progs libjxl-progs libqrencode libwebp libxml2 libxslt lsd luajit lzip make mandoc maven mediainfo mesa-demos mesa-vulkan-icd-freedreno mesa-zink mkp224o mktorrent mplayer mpv nano net-tools netcat-openbsd nethack ngspice ninja nmap nodejs-lts npm opencc-tools openjdk-21 openssh openssl-tool optipng p7zip pdftk perl plantuml poppler procs proot proot-distro pulseaudio pv pwgen python python-ensurepip-wheels python-pip python-psutil python-trash-cli qalc qemu-user-x86-64 qpdf ranger ripgrep rtorrent ruby rust shellcheck socat sqlite strace tar termux-am termux-am-socket termux-api termux-auth termux-exec termux-keyring termux-services termux-tools termux-x11-nightly tigervnc tmux tor torsocks traceroute tree tsocks unar unrar uuid-utils uv vgmstream vim virglrenderer-android w3m wget wget2 which xfce4 xmlstarlet xz-utils yazi yq zbar zip zoxide zsh zstd'
+PKG='2048-c alsa-utils aria2 apktool automake barcode bash bc binutils bison broot build-essential busybox bzip2 ca-certificates calcurse clang cmake command-not-found cowsay cronie curl dbus debootstrap dnsutils dpkg dust exiftool fastfetch fd fdupes ffmpeg file flex fortune fzf gdb gh ghostscript git git-sizer glab-cli glow gnupg golang gopls gperf grep gzip hugo hyperfine inkscape inxi iproute2 jadx jpegoptim jq lazygit lftp libavif libheif-progs libjxl-progs libqrencode libwebp libxml2 libxslt lsd luajit lzip make mandoc maven mediainfo mesa-demos mesa-vulkan-icd-freedreno mesa-zink mkp224o mktorrent mplayer mpv nano net-tools netcat-openbsd nethack ngspice ninja nmap nodejs-lts npm opencc-tools openjdk-21 openssh openssl-tool optipng p7zip pdftk perl plantuml poppler procs proot proot-distro pulseaudio pv pwgen python python-ensurepip-wheels python-pip python-psutil python-trash-cli qalc qemu-user-x86-64 qpdf ranger ripgrep rtorrent ruby rust shellcheck socat sqlite strace tar termux-am termux-am-socket termux-api termux-auth termux-exec termux-keyring termux-services termux-tools termux-x11-nightly tigervnc tmux tor torsocks traceroute tree tsocks unar unrar uuid-utils uv vgmstream vim virglrenderer-android w3m wget wget2 which xfce4 xmlstarlet xz-utils yazi yq zbar zip zoxide zsh zstd'
 IMG2PDF=1
 GITLFS=1
 GITDELTA=1
@@ -34,7 +34,6 @@ NPMGALLOW='http-server'
 NPMGIGNORE=''
 UV='gallery-dl gh2md jupytext meson pylatexenc tldr xmljson yamllint'
 LATEX=1
-APKTOOL=1
 EFFLIST=1
 TERMUX='termux'
 UBUNTU='ubuntu'
@@ -330,14 +329,6 @@ if [ "$LATEX" -ne 0 ]; then
   cd physics-patch || exit
   git checkout dev
   cd ~ || exit
-fi
-if [ "$APKTOOL" -ne 0 ]; then
-  wget --tries=100 --retry-connrefused --waitretry=5 https://raw.githubusercontent.com/iBotPeaches/Apktool/master/scripts/linux/apktool
-  chmod +x apktool
-  mv apktool "$PREFIX"/local/bin/
-  gh_release -w --wget_option '--tries=100 --retry-connrefused --waitretry=5' iBotPeaches/Apktool 'apktool_*.jar'
-  chmod +x apktool_*.jar
-  mv apktool_*.jar "$PREFIX"/local/bin/
 fi
 if [ "$BNKEXTR" -ne 0 ]; then
   if [[ "$ARCH" == "x86_64" ]]; then
