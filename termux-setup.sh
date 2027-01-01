@@ -95,8 +95,15 @@ chmod +x "$PREFIX/var/service/virgl/run"
 if [ "$TEST" -eq 0 ] && [ "$FULL" -eq 0 ]; then
   ln -sf "$PREFIX/share/termux-services/svlogger" "$PREFIX/var/service/pulseaudio/log/run"
   ln -sf "$PREFIX/share/termux-services/svlogger" "$PREFIX/var/service/virgl/log/run"
-  sv-disable busybox-httpd crond ftpd telnetd tor tx11 tx11-xfce4
-  sv-enable ssh-agent sshd
+  sv-disable busybox-httpd
+  sv-disable ftpd
+  sv-disable telnetd
+  sv-disable tor
+  sv-disable tx11
+  sv-disable tx11-xfce4
+  sv-enable crond
+  sv-enable ssh-agent
+  sv-enable sshd
   sv-enable pulseaudio
   sv-enable virgl
 fi
