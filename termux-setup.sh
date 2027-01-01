@@ -75,7 +75,6 @@ DEBIAN_FRONTEND=noninteractive apt install $XPKG -y -o Dpkg::Options::="--force-
 mkdir -p "$PREFIX/var/service/pulseaudio/log"
 cat >"$PREFIX/var/service/pulseaudio/run" <<'EOF'
 #!/data/data/com.termux/files/usr/bin/bash
-
 command -v pulseaudio >/dev/null 2>&1 && (
   pulseaudio --start --exit-idle-time=-1
   pacmd load-module module-native-protocol-tcp auth-ip-acl=127.0.0.1 auth-anonymous=1
@@ -83,16 +82,15 @@ command -v pulseaudio >/dev/null 2>&1 && (
 ) || true
 EOF
 chmod +x "$PREFIX/var/service/pulseaudio/run"
+ln -sf "$PREFIX/share/termux-services/svlogger" "$PREFIX/var/service/pulseaudio/log/run"
 mkdir -p "$PREFIX/var/service/virgl/log"
 cat >"$PREFIX/var/service/virgl/run" <<'EOF'
 #!/data/data/com.termux/files/usr/bin/bash
-
 command -v virgl_test_server_android >/dev/null 2>&1 && (
   virgl_test_server_android
 ) || true
 EOF
 chmod +x "$PREFIX/var/service/virgl/run"
-ln -sf "$PREFIX/share/termux-services/svlogger" "$PREFIX/var/service/pulseaudio/log/run"
 ln -sf "$PREFIX/share/termux-services/svlogger" "$PREFIX/var/service/virgl/log/run"
 sv-disable busybox-httpd
 sv-disable ftpd
